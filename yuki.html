@@ -217,7 +217,7 @@ window.YUKI_MODULE = {
       var url=URL.createObjectURL(file);localObjectUrls.push(url);
       groups[key].items.push({file:file,url:url,ep:ep,season:season,rel:rel});
     });
-    Object.keys(groups).forEach(function(key){var g=groups[key],episodic=g.items.some(function(x){return !!x.ep||/\\/(?:season|series|s\\s*\\d+)/i.test('/'+x.rel.replace(/\\\\/g,'/'));});
+    Object.keys(groups).forEach(function(key){var g=groups[key],episodic=g.items.some(function(x){return !!x.ep||/(?:season|series|s[0-9]+)/i.test(x.rel);});
       var series={id:'local-'+key.replace(/[^a-z0-9]+/g,'-'),title:g.title,desc:'Imported from your device · Local playback only',source:'local',poster:'',local:true};
       if(episodic){var seasons={};g.items.forEach(function(item){var sn=item.season||1;if(!seasons[sn])seasons[sn]={name:'Season '+sn,eps:[]};var n=item.ep?item.ep.episode:0;seasons[sn].eps.push({label:n?'Episode '+n:cleanTitle(item.file.name),name:item.file.name,description:item.rel,url:item.url,localFile:true,_order:n||999999});});series.seasons=Object.keys(seasons).map(Number).sort(function(a,b){return a-b;}).map(function(n){var se=seasons[n];se.eps.sort(function(a,b){return a._order-b._order||a.name.localeCompare(b.name,undefined,{numeric:true,sensitivity:'base'});});se.eps.forEach(function(ep){delete ep._order;});return se;});}
       else{series.movie=true;series.eps=[{label:'Play movie',name:g.items[0].file.name,url:g.items[0].url,localFile:true}];}
